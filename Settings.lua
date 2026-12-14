@@ -5,11 +5,11 @@ local ROW_SPACING = 8;
 
 local function refreshMinimap()
     if TicketCheckerVariableArray.minimap.show then
-        core.MinimapIcon:Show("TicketChecker")
+        core.MinimapIcon:Show("TicketChecker");
     else
-        core.MinimapIcon:Hide("TicketChecker")
-    end
-end
+        core.MinimapIcon:Hide("TicketChecker");
+    end;
+end;
 
 local function createCheckbox(parent, labelText, tooltip, getValue, setValue)
     local row = CreateFrame("Button", nil, parent);
@@ -39,7 +39,7 @@ local function createCheckbox(parent, labelText, tooltip, getValue, setValue)
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT");
             GameTooltip:SetText(tooltip, nil, nil, nil, nil, true);
             GameTooltip:Show();
-        end
+        end;
     end);
     row:SetScript("OnLeave", function()
         highlight:Hide();
@@ -54,11 +54,11 @@ local function createCheckbox(parent, labelText, tooltip, getValue, setValue)
     end);
 
     return row;
-end
+end;
 
 local function refreshKeywordList()
     local frame = core.KeywordsFrame;
-    if not frame then return end
+    if not frame then return; end;
 
     frame.rowPool:ReleaseAll();
 
@@ -74,22 +74,22 @@ local function refreshKeywordList()
             refreshKeywordList();
         end);
         row:Show();
-    end
+    end;
 
     frame.ScrollChild:SetHeight(math.max(#keywords * KEYWORD_ROW_HEIGHT, 1));
-end
+end;
 
 local function addKeyword(text)
     text = text and text:match("^%s*(.-)%s*$") or "";
-    if text == "" then return end
+    if text == "" then return; end;
 
     for _, keyword in ipairs(TicketCheckerVariableArray.keywords) do
-        if keyword:lower() == text:lower() then return end
-    end
+        if keyword:lower() == text:lower() then return; end;
+    end;
 
     table.insert(TicketCheckerVariableArray.keywords, text);
     refreshKeywordList();
-end
+end;
 
 local function initKeywordRow(row)
     row:SetHeight(KEYWORD_ROW_HEIGHT);
@@ -123,7 +123,7 @@ local function initKeywordRow(row)
     row.Label:SetPoint("LEFT", row, "LEFT", 4, 0);
     row.Label:SetPoint("RIGHT", row.RemoveButton, "LEFT", -8, 0);
     row.Label:SetJustifyH("LEFT");
-end
+end;
 
 function core:InitializeSettings()
     local panel = CreateFrame("Frame", "TicketCheckerSettingsPanel", UIParent);
@@ -133,7 +133,7 @@ function core:InitializeSettings()
     generalHeader:SetText("General");
 
     local minimapCheckbox = createCheckbox(panel, "Show Minimap Icon", nil,
-        function() return TicketCheckerVariableArray.minimap.show end,
+        function() return TicketCheckerVariableArray.minimap.show; end,
         function(value)
             TicketCheckerVariableArray.minimap.show = value;
             refreshMinimap();
@@ -142,14 +142,14 @@ function core:InitializeSettings()
 
     local friendsOnlyCheckbox = createCheckbox(panel, "Friend/Guild invites only",
         "When enabled, only whispers from Battle.net friends, in-game friends, or guild members will be invited.",
-        function() return TicketCheckerVariableArray.friendsOnly end,
-        function(value) TicketCheckerVariableArray.friendsOnly = value end);
+        function() return TicketCheckerVariableArray.friendsOnly; end,
+        function(value) TicketCheckerVariableArray.friendsOnly = value; end);
     friendsOnlyCheckbox:SetPoint("TOPLEFT", minimapCheckbox, "BOTTOMLEFT", 0, -ROW_SPACING);
 
     local autoAcceptCheckbox = createCheckbox(panel, "Auto Accept Requests To Join",
         "Automatically accept 'Request to Join'/'Suggest Invite' confirmations.",
-        function() return TicketCheckerVariableArray.autoAcceptRequests end,
-        function(value) TicketCheckerVariableArray.autoAcceptRequests = value end);
+        function() return TicketCheckerVariableArray.autoAcceptRequests; end,
+        function(value) TicketCheckerVariableArray.autoAcceptRequests = value; end);
     autoAcceptCheckbox:SetPoint("TOPLEFT", friendsOnlyCheckbox, "BOTTOMLEFT", 0, -ROW_SPACING);
 
     local keywordsHeader = panel:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge");
@@ -158,8 +158,8 @@ function core:InitializeSettings()
 
     local exactMatchCheckbox = createCheckbox(panel, "Require Exact Keyword Match",
         "When enabled, a whisper must contain only the keyword and no other text",
-        function() return TicketCheckerVariableArray.exactMatch end,
-        function(value) TicketCheckerVariableArray.exactMatch = value end);
+        function() return TicketCheckerVariableArray.exactMatch; end,
+        function(value) TicketCheckerVariableArray.exactMatch = value; end);
     exactMatchCheckbox:SetPoint("TOPLEFT", keywordsHeader, "BOTTOMLEFT", 0, -12);
 
     local editBox = CreateFrame("EditBox", nil, panel, "InputBoxTemplate");
@@ -184,7 +184,7 @@ function core:InitializeSettings()
         addKeyword(editBox:GetText());
         editBox:SetText("");
         editBox:SetFocus();
-    end
+    end;
     addButton:SetScript("OnClick", onAdd);
     editBox:SetScript("OnEnterPressed", onAdd);
 
@@ -217,5 +217,5 @@ function core:InitializeSettings()
 
     function core:OpenSettings()
         Settings.OpenToCategory(category:GetID());
-    end
-end
+    end;
+end;

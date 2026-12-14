@@ -1,3 +1,3 @@
-local _, core = ...
+local _, core = ...;
 
 core.isForever = true;
